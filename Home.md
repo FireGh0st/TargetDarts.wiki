@@ -35,6 +35,36 @@ Mode de jeu:
 - [ ] Cible Mouvante
 
 
+## Suivi du développement
+### Alpha
+#### Contributions Passées
+Création d’un environnement comportant:
+- Murs
+- Cible
+- Marque pour placement du joueur: simplicité accrue
+
+Création des fléchettes et de leurs physiques:
+- Ajout d’un capsule collider (juste pour collisions autres qu’avec la pointe)
+- Création d’un rigid body “component” + ajustements des paramètres pour un tir plus réel: poids, mais aussi surtout “angular drag” pour un vol droit de la fléchette
+- Application d’un modèle 3D en forme de fléchette !
+- Ajustement du “grab” du rigid body
+  - Angle de grab pour une prise en main plus “naturelle”
+  - Lors du grab la fléchette se “téléporte” directement dans la main” du joueur, il n’y a donc pas d’interaction supplémentaire de sa part a faire
+- Arrêt de la physique de la fléchette si collisionne murs/cible (comme “planté”)
+
+#### Contributions Futures
+
+Il n’était pas prévue d’implémenter les points suivants mais après mûres réflexion il sont nécessaires et aurait dû être implémenté pour la version Alpha : 
+- Non-récupération de la fléchettes sur le sol si elle est “planté”
+- Non-déplacement de la fléchette dans la main grâce au joystick (nous avons cherché mais pas encore trouver comment faire, des recherches approfondies reste à faire)
+
+Pour la bêta nous devons encore implémenter pour suivre l’avancement prévu du projet:
+- Système de score basique (ajout de points lorsque la fléchettes touche la cible)  
+- Cible mouvante
+- Système de vent
+- Nouveau : menu de paramètres pour la gestion du score (remise a 0), de la cible mouvante et du vent (activation, vitesse et mode aléatoire)
+
+
 ***
 
 
