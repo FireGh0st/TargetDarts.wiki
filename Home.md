@@ -17,22 +17,33 @@ L'EPITA propose lors de sa première année du cycle préparatoire, un cours de 
 C'est dans ce contexte que nous avons découvert pour la première fois le développement en informatique spatiale.<br>
 Nous avons, avec succès, implémenté par équipe de 2 sur téléphone une application de réalité augmentée où l'utilisateur devait viser des cibles qui apparaissait autour de lui. Chaque équipe était libre de rajouter des fonctionnalités supérieure.
 
+## Fonctionnalités
+* Fléchette 
+* Lancement de la fléchette
+* “**Collant**” de la fléchette
+* Cible
+* Cible mouvante
+* Vent
+* Score **réaliste**
+* Environnement
+* (Easter egg pistolet lancement de flechette)
+
 
 ## Objectif de développement
 Lors de ce projet, notre professeur, [Damien Brun](https://www.damienb.run/), nous a demandé d'anticiper l'avancement de notre projet.
 La coche indique si la date a été respecté.
 ### Version Alpha (11/03/2024)
 Fonctionnement du système principal:
-- [ ] Création de l’environnement
-- [ ] Gestion de la cible 
-- [ ] Lancement du projectile
-- [ ] Physique du projectile
+- [x] Création de l’environnement
+- [x] Gestion de la cible 
+- [x] Lancement du projectile
+- [x] Physique du projectile
 
 ### Version Bêta (01/04/2024)
 Mode de jeu:
-- [ ] Score basique
-- [ ] Vent
-- [ ] Cible Mouvante
+- [x] Score basique
+- [x] Vent
+- [x] Cible Mouvante
 
 
 ## Suivi du développement
@@ -63,6 +74,61 @@ Pour la bêta nous devons encore implémenter pour suivre l’avancement prévu 
 - Cible mouvante
 - Système de vent
 - Nouveau : menu de paramètres pour la gestion du score (remise a 0), de la cible mouvante et du vent (activation, vitesse et mode aléatoire)
+
+### Bêta
+#### Contributions Passées
+- La fléchette est maintenant ré-utilisable après avoir été “planté”
+- Le système de collision avec les fléchettes et la cible a dû être entièrement repensé, on utilisé
+des raycast cela créait des problèmes nous avons donc repenser le système avec l’utilisation de
+collider 3D
+- Un système de vent a été ajouté (configurable par l’utilisateur), celui-ci applique une force dans
+une zone donnée sur la fléchette afin de rajouter de la difficulté. Le problème de collision est
+apparu ici, car la fléchette se plantait dans la zone qui n’était qu’un trigger.
+- Lors de l’Alpha nous nous sommes rendu compte qu’il serait bien d'ajouter des panneaux afin
+que l’utilisateur puisse configurer le jeu dans le jeu. Nous avons donc ajouté 3 panneaux:
+ - configuration du vent, debug et cible (gestion de la cible et du score). 
+- Nous ne savons toujours pas pourquoi mais lors du développement les panneaux ont disparu et nous avons dû les refaire,
+ils sont mieux pensés que la 1er fois. (Ce n’est pas un rollback sachant que certain élément
+ajouté après sont eux restés)
+- Pour la bêta nous devions, normalement, implémenter un système de score basique consistant
+seulement à l'ajout d’un score fixe si le joueur touche la cible ou pas. Cependant cet objectif
+oublié la ténacité d’esprit de certains membres du groupe.
+- Le score est donc calculé pour respecter les règles du vrai jeu de fléchettes avec les
+multiplicateurs et les points en fonction d’où la fléchette atterrit sur la cible. 
+ - Ce système utilise plusieurs concepts mathématiques comme les coordonnées polaires par exemple. Le
+découpage de la cible fait lors de l’Alpha n’a donc été d’aucune utilité au vu de la nouvelle
+méthode employée.
+- Le dernier point que nous devions ajouté est le système de cible mouvante, l’implémentation de celui-ci posant problème quant à la gestion du score de façon non relative géographiquement. 
+ - Le système de score a donc été pensé de façon relative au centre de la cible, il nous a donc “suffit”
+de déplacer la cible et le “pointeur” du centre de la cible de la même manière afin de garder un
+système de score fonctionnel. 
+ - Il fallait aussi faire que les fléchettes planté sur la cible se déplace avec elle et non s'arrête simplement dans le vide
+
+
+**Le jeu est actuellement jouable et dépasse les attendus de la bêta a l’heure actuelle**, peu de
+bugs ont été trouvés et nous avons impatience des tests de lundi pour voir si des améliorations
+peuvent être faites.
+
+Lorsque les fléchettes sont attachées à la cible: leur taille est assimilée à celle de leurs parents
+(cible) ce qui les déforme
+
+#### Contributions Futures
+Les améliorations sont:
+- Non déplacement de la fléchette dans la main
+- Problème de déformation des fléchettes
+- Améliorations possiblement donné lors du cours
+Les ajouts pour la dernière version:
+- Décorations
+- Easter Eggs
+
+### Release
+
+- Décorations (bar, assets)
+- Déformation de la fléchette sur le mur
+- Ajustement du poids de la fléchette
+- Easter Egg
+
+Le projet peut-être considérer comme fini tel quel
 
 
 ***
